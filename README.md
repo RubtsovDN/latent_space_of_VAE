@@ -1,5 +1,4 @@
-Latent Spaces of Variational Autoencoders
-=========================================
+# Latent Spaces of Variational Autoencoders
 
 This project investigates the latent spaces of Variational Autoencoders
 (VAEs) and their extensions using representation analysis and Markov
@@ -14,17 +13,16 @@ of Langevin dynamics to explore learned distributions.
 - 📓 [Preliminary Experiments (2D and 16D)](./vae_latent_mcmc.ipynb)
 - 📓 [Extended Experiments (2D and 3D)](./extended_experiments.ipynb)
 
-Objectives
-----------
+## Objectives
 
 The main objective is to understand and compare the geometry,
 representation quality and sampling properties of the latent spaces
 learned by three generative models:
 
-- Variational Autoencoder (VAE)
-- Importance Weighted Autoencoder (IWAE)
+- Variational Autoencoder (**VAE**)
+- Importance Weighted Autoencoder (**IWAE**)
 - Variational Autoencoder with a Variational Mixture of Posteriors
-  prior (VampPrior)
+  prior (**VampPrior**)
 
 The project addresses the following tasks:
 
@@ -34,8 +32,7 @@ The project addresses the following tasks:
 4. Apply Langevin dynamics to different latent distributions and
    evaluate sampling performance.
 
-Dataset
--------
+## Dataset
 
 The experiments use a modified version of the MNIST dataset.
 Each handwritten digit is independently assigned one of six equally
@@ -47,11 +44,9 @@ of variation within a limited latent space.
 
 Grayscale MNIST is additionally used as a control dataset.
 
-Experiments
------------
+## Experiments
 
-Preliminary Experiments
-~~~~~~~~~~~~~~~~~~~~~~~
+### Preliminary Experiments
 
 The initial experiments compare 2D and 16D latent spaces and examine
 the influence of latent dimensionality on reconstruction quality,
@@ -66,8 +61,7 @@ The analysis includes:
 - Linear interpolation between latent representations.
 - Langevin dynamics and sampling diagnostics.
 
-Extended Experiments
-~~~~~~~~~~~~~~~~~~~~
+### Extended Experiments
 
 The extended experiments investigate whether adding a single latent
 coordinate improves the separation of digit identity and color.
@@ -86,55 +80,51 @@ The analysis includes:
 - Digit preservation along latent interpolation paths.
 - Comparison of Langevin sampling algorithms.
 
-MCMC and Langevin Dynamics
---------------------------
+### MCMC and Langevin Dynamics
 
 Langevin dynamics is used to investigate the geometry, connectivity
 and mixing properties of latent distributions.
 
 Two target densities are considered in the extended experiments.
 
-**Model prior**
+### Model Prior
 
 For VAE and IWAE, the target is the standard multivariate Gaussian:
 
-.. math::
-
-   \pi(z) = p(z) = \mathcal{N}(z; 0, I).
+```math
+\pi(z) = p(z) = \mathcal{N}(z; 0, I).
+```
 
 For VAE with VampPrior, the target is a learned mixture of variational
 posteriors conditioned on trainable pseudo-inputs:
 
-.. math::
+```math
+\pi(z) = p_{\phi}(z) = \frac{1}{M} \sum_{m=1}^{M} q_{\phi}(z \mid u_m).
+```
 
-   \pi(z) = p_{\phi}(z)
-   = \frac{1}{M} \sum_{m=1}^{M} q_{\phi}(z \mid u_m).
-
-**Empirical aggregate posterior**
+### Empirical Aggregate Posterior
 
 The second target describes the distribution of latent representations
 of real observations:
 
-.. math::
-
-   \pi(z) = q_R(z)
-   = \frac{1}{R} \sum_{i=1}^{R} q_{\phi}(z \mid x_i).
+```math
+\pi(z) = q_R(z) = \frac{1}{R} \sum_{i=1}^{R} q_{\phi}(z \mid x_i).
+```
 
 Both distributions admit independent sampling, providing a reference
 for evaluating MCMC performance.
 
 The following algorithms are investigated:
 
-- Unadjusted Langevin Algorithm (ULA).
-- Metropolis-Adjusted Langevin Algorithm (MALA).
-- Preconditioned Metropolis-Adjusted Langevin Algorithm (PMALA).
+- Unadjusted Langevin Algorithm (**ULA**).
+- Metropolis-Adjusted Langevin Algorithm (**MALA**).
+- Preconditioned Metropolis-Adjusted Langevin Algorithm (**PMALA**).
 
 Sampling performance is evaluated using acceptance rates, effective
 sample size (ESS), rank-normalized split R-hat, sliced Wasserstein
 distance and the evolution of decoded images along sampling trajectories.
 
-Main Findings
--------------
+## Main Findings
 
 - Color strongly influences latent space organization. Even in two
   dimensions, color clusters are well separated, while digit identity
@@ -157,8 +147,7 @@ Main Findings
 - High acceptance rates and initialization from the target distribution
   do not guarantee efficient exploration of a multimodal distribution.
 
-Implementation
---------------
+## Implementation
 
 The experiments are implemented in Python using Jupyter notebooks
 and are designed to run in Google Colab with GPU acceleration.
@@ -177,23 +166,16 @@ Main libraries:
 The notebooks include dataset preparation, model training,
 visualization, numerical evaluation and MCMC experiments.
 
-References
-----------
+## References
 
 1. Kingma, D. P., and Welling, M. (2014).
-   `Auto-Encoding Variational Bayes <https://arxiv.org/abs/1312.6114>`_.
+   [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114).
 
 2. Burda, Y., Grosse, R., and Salakhutdinov, R. (2016).
-   `Importance Weighted Autoencoders <https://arxiv.org/abs/1509.00519>`_.
+   [Importance Weighted Autoencoders](https://arxiv.org/abs/1509.00519).
 
 3. Tomczak, J. M., and Welling, M. (2018).
-   `VAE with a VampPrior <https://arxiv.org/abs/1705.07120>`_.
+   [VAE with a VampPrior](https://arxiv.org/abs/1705.07120).
 
 4. Roberts, G. O., and Tweedie, R. L. (1996).
-   `Exponential Convergence of Langevin Distributions and Their
-   Discrete Approximations <https://doi.org/10.2307/3318418>`_.
-
-5. Vehtari, A., et al. (2021).
-   `Rank-Normalization, Folding, and Localization: An Improved
-   R-hat for Assessing Convergence of MCMC
-   <https://arxiv.org/abs/1903.08008>`_.
+   [Exponential Convergence of Langevin Distributions and Their Discrete Approximations](https://doi.org/10.2307/3318418).
