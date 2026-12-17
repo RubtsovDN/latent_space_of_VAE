@@ -7,13 +7,12 @@ Chain Monte Carlo (MCMC) methods. Particular attention is given to the
 influence of color information on latent space geometry and the ability
 of Langevin dynamics to explore learned distributions.
 
-Project Materials
------------------
+## Project Materials
 
-- `Project Report <https://github.com/RubtsovDN/latent_space_of_VAE/blob/main/LatentVAE.pdf>`_
-- `Presentation <https://github.com/RubtsovDN/latent_space_of_VAE/blob/main/Presentation.pdf>`_
-- `Preliminary Experiments (2D and 16D) <https://github.com/RubtsovDN/latent_space_of_VAE/blob/main/vae_latent_mcmc.ipynb>`_
-- `Extended Experiments (2D and 3D) <https://github.com/RubtsovDN/latent_space_of_VAE/blob/main/extended_experiments.ipynb>`_
+- 📄 [Project Report](./LatentVAE.pdf)
+- 📊 [Presentation](./Presentation.pdf)
+- 📓 [Preliminary Experiments (2D and 16D)](./vae_latent_mcmc.ipynb)
+- 📓 [Extended Experiments (2D and 3D)](./extended_experiments.ipynb)
 
 Objectives
 ----------
